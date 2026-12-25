@@ -48,6 +48,13 @@ hunitTest
     , testCase "toTextShort 日本語" (toString (toTextShort "日本語") @?= "日本語")
     , testCase "toTextShort ByteString" (toTextShort (toByteStringStrict "日本語") @?= toTextShort "日本語")
     , testCase "toTextShort ShortByteString" (toTextShort (toShortByteString "日本語") @?= toTextShort "日本語")
+    , testCase "toTextShort lazy ByteString" (toTextShort (toByteStringLazy "日本語") @?= toTextShort "日本語")
+    , testCase "toTextShort Text" (toTextShort (toTextStrict "日本語") @?= toTextShort "日本語")
+    , testCase "toTextShort lazy Text" (toTextShort (toTextLazy "日本語") @?= toTextShort "日本語")
+    , testCase "toTextShort ShortText" (toTextShort (toTextShort "日本語") @?= toTextShort "日本語")
+    , testCase "toByteStringStrict ShortText" (toByteStringStrict (toTextShort "日本語") @?= toByteStringStrict "日本語")
+    , testCase "toShortByteString ShortText" (toShortByteString (toTextShort "日本語") @?= toShortByteString "日本語")
+    , testCase "toTextStrict ShortText" (toTextStrict (toTextShort "日本語") @?= toTextStrict "日本語")
     , testCase "toTextLazy ShortText" (toTextLazy (toTextShort "日本語") @?= toTextLazy "日本語")
     , testCase "toByteStringLazy ShortText" (toByteStringLazy (toTextShort "日本語") @?= toByteStringLazy "日本語")
 #endif
