@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP               #-}
 {-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE Safe              #-}
 module Data.String.Transform where
@@ -11,6 +12,9 @@ import qualified Data.Text                 as T
 import qualified Data.Text.Encoding        as T
 import qualified Data.Text.Lazy            as TL
 import qualified Data.Text.Lazy.Encoding   as TL
+#ifdef USE_TEXT_SHORT
+import qualified Data.Text.Short           as TS
+#endif
 
 class ToString a where
   toString :: a -> String
@@ -173,3 +177,61 @@ instance ToTextLazy T.Text where
 instance ToTextLazy TL.Text where
   toTextLazy = id
   {-# INLINE toTextLazy #-}
+
+#ifdef USE_TEXT_SHORT
+instance ToString TS.ShortText where
+  toString = TS.toString
+  {-# INLINE toString #-}
+
+instance ToByteStringStrict TS.ShortText where
+  toByteStringStrict = TS.toByteString
+  {-# INLINE toByteStringStrict #-}
+
+instance ToByteStringLazy TS.ShortText where
+  toByteStringLazy = toByteStringLazy . TS.toByteString
+  {-# INLINE toByteStringLazy #-}
+
+instance ToShortByteString TS.ShortText where
+  toShortByteString = TS.toShortByteString
+  {-# INLINE toShortByteString #-}
+
+instance ToTextStrict TS.ShortText where
+  toTextStrict = TS.toText
+  {-# INLINE toTextStrict #-}
+
+instance ToTextLazy TS.ShortText where
+  toTextLazy = toTextLazy . TS.toText
+  {-# INLINE toTextLazy #-}
+
+-- | This class is provided only when the @text-short@ flag is enabled.
+class ToTextShort a where
+  toTextShort :: a -> TS.ShortText
+
+instance ToTextShort String where
+  toTextShort = TS.fromString
+  {-# INLINE toTextShort #-}
+
+instance ToTextShort B.ByteString where
+  toTextShort = toTextShort . toTextStrict
+  {-# INLINE toTextShort #-}
+
+instance ToTextShort BL.ByteString where
+  toTextShort = toTextShort . toTextStrict
+  {-# INLINE toTextShort #-}
+
+instance ToTextShort BS.ShortByteString where
+  toTextShort = toTextShort . toTextStrict
+  {-# INLINE toTextShort #-}
+
+instance ToTextShort T.Text where
+  toTextShort = TS.fromText
+  {-# INLINE toTextShort #-}
+
+instance ToTextShort TL.Text where
+  toTextShort = toTextShort . TL.toStrict
+  {-# INLINE toTextShort #-}
+
+instance ToTextShort TS.ShortText where
+  toTextShort = id
+  {-# INLINE toTextShort #-}
+#endif

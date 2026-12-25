@@ -22,6 +22,13 @@ simple and easy haskell string transform wrapper.
 * `toShortByteString`
 * `toTextStrict`
 * `toTextLazy`
+* `toTextShort` (requires the `text-short` flag)
+
+# flag
+
+The `text-short` flag is enabled by default.
+It adds support for `ShortText` of [text-short](https://hackage.haskell.org/package/text-short).
+Disable it by `-f -text-short` if you do not want the dependency.
 
 # note
 
