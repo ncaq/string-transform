@@ -4,10 +4,10 @@ cabal-version: 1.12
 --
 -- see: https://github.com/sol/hpack
 --
--- hash: 18c591f83b8a514461b7ee704f6f736416df3005659002a9437e811d1b568133
+-- hash: 8683f578f3db3b1b3687adafb93a2e412ae7450978cd7a08c194f14662cf7ee9
 
 name:           string-transform
-version:        1.1.1
+version:        1.2.0
 synopsis:       simple and easy haskell string transform wrapper
 category:       Text
 homepage:       https://github.com/ncaq/string-transform#readme
