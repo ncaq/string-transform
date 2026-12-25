@@ -1,5 +1,5 @@
 name: string-transform
-version: 1.1.1
+version: 1.2.0
 synopsis: simple and easy haskell string transform wrapper
 github: ncaq/string-transform
 license: MIT
@@ -32,8 +32,19 @@ dependencies:
   - text
   - utf8-string
 
+flags:
+  text-short:
+    description: Support ShortText of the text-short package
+    manual: true
+    default: true
+
 library:
   source-dirs: src
+  when:
+    - condition: flag(text-short)
+      dependencies:
+        - text-short >= 0.1 && < 0.2
+      cpp-options: -DUSE_TEXT_SHORT
 
 tests:
   tasty:
@@ -44,3 +55,6 @@ tests:
       - tasty
       - tasty-hunit
       - tasty-smallcheck
+    when:
+      - condition: flag(text-short)
+        cpp-options: -DUSE_TEXT_SHORT
